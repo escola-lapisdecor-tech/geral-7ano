@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana de Provas · Revisão P2 — 7º Ano</title>
+<style>
+  :root{
+    --navy:#14213d; --navy-2:#1d2f52; --ink:#22283a;
+    --gold:#cdab5a; --gold-2:#b8963e;
+    --cream:#faf6ea; --paper:#fffdf7; --line:#e7dfc9;
+    --port:#c1533f; --hist:#a06a2c; --geo:#2f6b5e; --cien:#6b4f9e; --mat:#2b5a8c;
+    --ok:#2f7d54; --no:#bb4032;
+    --shadow:0 10px 30px rgba(20,33,61,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:'DM Sans','Segoe UI',system-ui,sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+  button{font-family:inherit; cursor:pointer}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:2px; border-radius:6px}
+
+  /* ---------- HEADER / HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(205,171,90,.18), transparent 55%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#f6f1e2; padding:22px 20px 20px;
+  }
+  .hero-inner{max-width:960px; margin:0 auto}
+  .hero-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+  .eyebrow{
+    font-size:12px; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--gold); font-weight:700; margin:0 0 6px;
+  }
+  .hero h1{font-size:clamp(24px,5.2vw,38px); margin:0; line-height:1.06; letter-spacing:-.01em}
+  .hero .sub{margin:8px 0 0; color:#d7cfba; max-width:52ch; font-size:15px}
+  .reset-btn{
+    flex:0 0 auto; background:rgba(255,255,255,.08); color:#e7dfc9; border:1px solid rgba(205,171,90,.35);
+    border-radius:99px; padding:8px 14px; font-size:12.5px; font-weight:600; display:inline-flex; align-items:center; gap:6px;
+    transition:.2s;
+  }
+  .reset-btn:hover{background:rgba(187,64,50,.25); border-color:#bb4032; color:#fff}
+
+  /* level + streak strip */
+  .status{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:16px}
+  .level-card{
+    display:flex; align-items:center; gap:11px; background:rgba(255,255,255,.06);
+    border:1px solid rgba(205,171,90,.3); border-radius:14px; padding:10px 14px; flex:1 1 240px; min-width:220px;
+  }
+  .level-emb{font-size:30px; line-height:1; filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+  .level-meta{flex:1}
+  .level-rank{font-family:Georgia,serif; font-size:16px; color:#f4efe1; font-weight:700}
+  .level-sub{font-size:11.5px; color:#c9c1ac; margin-top:1px}
+  .level-track{height:7px; border-radius:99px; background:rgba(255,255,255,.14); overflow:hidden; margin-top:6px}
+  .level-track > i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),#f2dd97); transition:width .6s ease}
+  .streak-card{
+    display:flex; align-items:center; gap:9px; background:rgba(255,255,255,.06);
+    border:1px solid rgba(205,171,90,.3); border-radius:14px; padding:10px 15px;
+  }
+  .streak-flame{font-size:24px; transition:transform .2s}
+  .streak-flame.pulse{transform:scale(1.35)}
+  .streak-num{font-family:Georgia,serif; font-size:22px; font-weight:700; color:var(--gold)}
+  .streak-lbl{font-size:11px; color:#c9c1ac; letter-spacing:.05em; line-height:1.2}
+
+  .week{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:16px}
+  .day{
+    background:rgba(255,255,255,.06); border:1px solid rgba(205,171,90,.28);
+    border-radius:12px; padding:10px 8px; text-align:center; cursor:pointer; position:relative;
+    transition:transform .15s ease, background .2s ease, border-color .2s;
+  }
+  .day:hover{transform:translateY(-3px); background:rgba(255,255,255,.12)}
+  .day .dow{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); font-weight:700}
+  .day .dt{font-size:12px; color:#cfc7b2; margin:2px 0 6px}
+  .day .em{font-size:22px; line-height:1}
+  .day .nm{font-size:12.5px; margin-top:5px; font-weight:600; color:#f2ecdc}
+  .day .mini{height:4px; border-radius:99px; background:rgba(255,255,255,.14); margin-top:8px; overflow:hidden}
+  .day .mini > i{display:block; height:100%; width:0; background:var(--gold); transition:width .5s ease}
+  .day .medal{position:absolute; top:-8px; right:-6px; font-size:20px; display:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+  .day.master .medal{display:block; animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+  /* ---------- LAYOUT ---------- */
+  main{max-width:960px; margin:0 auto; padding:24px 16px 60px}
+  .section-title{
+    font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-2);
+    font-weight:700; margin:8px 0 14px; display:flex; align-items:center; gap:10px;
+  }
+  .section-title::after{content:""; flex:1; height:1px; background:var(--line)}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    padding:16px 16px 14px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    display:flex; flex-direction:column; gap:10px; cursor:pointer;
+    transition:transform .15s ease, box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 16px 34px rgba(20,33,61,.16)}
+  .card.master{border-color:var(--gold); box-shadow:0 0 0 2px rgba(205,171,90,.35), var(--shadow)}
+  .card .stripe{position:absolute; inset:0 auto 0 0; width:6px; background:var(--acc)}
+  .card .top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .card .badge{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--acc); background:color-mix(in srgb,var(--acc) 12%,white); padding:4px 9px; border-radius:99px}
+  .card .em{font-size:30px}
+  .card .medal{position:absolute; top:12px; right:14px; font-size:24px; display:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  .card.master .medal{display:block; animation:pop .5s ease}
+  .card.master .em{display:none}
+  .card h3{margin:0; font-size:20px; color:var(--navy)}
+  .card .desc{margin:0; font-size:13px; color:#5c6070; min-height:34px}
+  .ring-row{display:flex; align-items:center; justify-content:space-between; margin-top:2px}
+  .ring{--p:0; width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+    background:conic-gradient(var(--acc) calc(var(--p)*1%), #eee 0); font-size:12px; font-weight:700; color:var(--navy)}
+  .ring span{background:var(--paper); width:34px; height:34px; border-radius:50%; display:grid; place-items:center}
+  .go{font-size:13px; font-weight:700; color:var(--acc)}
+
+  /* ---------- SUBJECT VIEW ---------- */
+  .subject{display:none}
+  .subject.active{display:block; animation:fade .3s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+  .backbar{display:flex; align-items:center; gap:12px; margin-bottom:8px}
+  .back{background:none; border:1px solid var(--line); color:var(--navy); border-radius:99px;
+    padding:7px 14px; font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:6px}
+  .back:hover{background:#fff}
+  .subj-head{display:flex; align-items:center; gap:14px; margin:4px 0 14px}
+  .subj-head .em{font-size:40px}
+  .subj-head h2{margin:0; font-size:clamp(24px,5vw,32px); color:var(--navy)}
+  .subj-head .u{font-size:13px; color:#6a6e7c; font-weight:600; letter-spacing:.04em}
+
+  .tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; border-bottom:1px solid var(--line); padding-bottom:2px}
+  .tab{background:none; border:none; padding:9px 14px; font-size:14px; font-weight:600; color:#7b7f8c;
+    border-radius:10px 10px 0 0; position:relative}
+  .tab.on{color:var(--accV)}
+  .tab.on::after{content:""; position:absolute; left:10px; right:10px; bottom:-3px; height:3px; background:var(--accV); border-radius:3px}
+  .tab .tick{color:var(--ok); margin-left:4px; font-weight:700}
+  .pane{display:none}
+  .pane.on{display:block; animation:fade .25s ease}
+
+  .note{background:var(--paper); border:1px solid var(--line); border-left:4px solid var(--accV);
+    border-radius:12px; padding:16px 18px; margin:0 0 14px; box-shadow:var(--shadow)}
+  .note h4{margin:0 0 6px; font-size:17px; color:var(--navy); font-family:Georgia,serif}
+  .note p{margin:0 0 8px; font-size:14.5px; color:#3c414f}
+  .note p:last-child{margin-bottom:0}
+  .key{background:color-mix(in srgb,var(--accV) 16%,transparent); color:var(--navy); font-weight:600;
+    padding:0 4px; border-radius:4px}
+
+  .q{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; box-shadow:var(--shadow)}
+  .q .qn{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accV)}
+  .q .qt{font-size:15.5px; font-weight:600; color:var(--navy); margin:5px 0 12px}
+  .opts{display:grid; gap:8px}
+  .opt{text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:10px;
+    padding:11px 13px; font-size:14.5px; color:#2f3442; display:flex; gap:10px; align-items:flex-start; transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--accV); background:color-mix(in srgb,var(--accV) 6%,white)}
+  .opt .l{font-weight:700; color:var(--accV); flex:0 0 auto}
+  .opt.correct{border-color:var(--ok); background:#eaf6ee}
+  .opt.correct .l{color:var(--ok)}
+  .opt.wrong{border-color:var(--no); background:#fbecea}
+  .opt.wrong .l{color:var(--no)}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:11px; font-size:14px; padding:11px 13px; border-radius:10px;
+    background:color-mix(in srgb,var(--accV) 8%,white); border:1px dashed color-mix(in srgb,var(--accV) 40%,var(--line)); display:none}
+  .explain.show{display:block}
+  .explain b{color:var(--navy)}
+  .scorebar{background:var(--paper); border:1px dashed var(--accV); border-radius:12px; padding:12px 15px;
+    font-size:14px; color:var(--navy); font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px}
+
+  .match-help{font-size:13.5px; color:#6a6e7c; margin:0 0 12px}
+  .match{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .col h4{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accV); margin:0 0 8px}
+  .chip{width:100%; text-align:left; background:var(--paper); border:1.5px solid var(--line);
+    border-radius:10px; padding:11px 12px; margin-bottom:8px; font-size:14px; color:#2f3442; transition:.15s; box-shadow:var(--shadow)}
+  .chip:hover:not(:disabled){border-color:var(--accV)}
+  .chip.sel{border-color:var(--accV); background:color-mix(in srgb,var(--accV) 10%,white); transform:scale(1.01)}
+  .chip.done{border-color:var(--ok); background:#eaf6ee; color:#2b5b3e; cursor:default}
+  .chip.done::before{content:"✓ "; color:var(--ok); font-weight:700}
+  .chip.miss{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+  .ex{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; box-shadow:var(--shadow)}
+  .ex .en{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accV)}
+  .ex .et{font-size:15px; color:var(--navy); font-weight:600; margin:5px 0 10px}
+  .ex .et em{font-style:normal; background:#f3eede; padding:1px 5px; border-radius:5px; font-family:Georgia,serif}
+  .ans-label{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:#8a8e9a; font-weight:700; margin:2px 0 5px}
+  .ans-field{width:100%; min-height:64px; resize:vertical; border:1.5px solid var(--line); border-radius:10px;
+    padding:10px 12px; font-family:inherit; font-size:14.5px; color:#2f3442; background:#fffef9; line-height:1.5}
+  .ans-field:focus{border-color:var(--accV); outline:none; box-shadow:0 0 0 3px color-mix(in srgb,var(--accV) 18%,transparent)}
+  .ans-saved{font-size:11.5px; color:var(--ok); font-weight:600; opacity:0; transition:.3s; margin-left:8px}
+  .ans-saved.show{opacity:1}
+  .ex-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px}
+  .reveal{background:var(--navy); color:#f4efe1; border:none; border-radius:99px; padding:8px 16px; font-size:13px; font-weight:600}
+  .reveal:hover{background:var(--navy-2)}
+  .sol{display:none; margin-top:12px; padding:13px 15px; border-radius:10px; background:#f7f2e6; border:1px solid var(--line); font-size:14.5px; color:#39404e}
+  .sol.show{display:block}
+  .sol .step{margin:0 0 7px}
+  .sol .step:last-child{margin-bottom:0}
+  .sol b{color:var(--navy)}
+  .sol .ans{margin-top:9px; padding-top:9px; border-top:1px dashed var(--line); font-weight:600; color:var(--ok)}
+  .selfcheck{display:none; gap:8px; margin-top:11px; align-items:center; flex-wrap:wrap}
+  .selfcheck.show{display:flex}
+  .selfcheck .lbl{font-size:13px; color:#6a6e7c; font-weight:600}
+  .sc-btn{border:1.5px solid var(--line); background:#fff; border-radius:99px; padding:7px 14px; font-size:13px; font-weight:600; color:#2f3442; transition:.15s}
+  .sc-btn.good:hover{border-color:var(--ok); background:#eaf6ee; color:var(--ok)}
+  .sc-btn.soso:hover{border-color:var(--gold-2); background:#fbf4e2; color:var(--gold-2)}
+  .sc-btn.picked{pointer-events:none; opacity:.6}
+
+  .done-flag{margin-top:6px; text-align:center; padding:14px; border-radius:12px;
+    background:color-mix(in srgb,var(--accV) 10%,white); border:1px dashed var(--accV); color:var(--navy); font-weight:600; display:none}
+  .done-flag.show{display:block}
+  .medal-banner{display:none; text-align:center; margin:0 0 16px; padding:16px; border-radius:14px;
+    background:linear-gradient(135deg,#fbf4dd,#f6ead0); border:1px solid var(--gold); color:var(--navy); box-shadow:var(--shadow)}
+  .medal-banner.show{display:block; animation:pop .5s ease}
+  .medal-banner .big{font-size:40px}
+  .medal-banner .t{font-family:Georgia,serif; font-size:19px; font-weight:700; margin-top:4px}
+  .medal-banner .s{font-size:13.5px; color:#6a6e7c; margin-top:2px}
+
+  footer{max-width:960px; margin:0 auto; padding:0 16px 40px; color:#8a8e9a; font-size:12.5px; text-align:center}
+  .toast{position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--navy); color:#f4efe1; padding:11px 18px; border-radius:99px; font-size:14px; font-weight:600;
+    box-shadow:0 10px 30px rgba(0,0,0,.25); opacity:0; transition:.3s; pointer-events:none; z-index:50}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .toast.xp{background:linear-gradient(120deg,var(--gold-2),var(--gold)); color:#20200f}
+
+  /* confetti */
+  .confetti{position:fixed; top:-12px; width:9px; height:14px; z-index:60; pointer-events:none; border-radius:2px; will-change:transform}
+
+  /* modal */
+  .modal-bg{position:fixed; inset:0; background:rgba(20,33,61,.55); display:none; align-items:center; justify-content:center; z-index:80; padding:20px}
+  .modal-bg.show{display:flex; animation:fade .2s ease}
+  .modal{background:var(--paper); border-radius:16px; padding:22px 22px 18px; max-width:360px; box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .modal h3{margin:0 0 8px; color:var(--navy); font-size:19px}
+  .modal p{margin:0 0 16px; font-size:14px; color:#5c6070}
+  .modal-row{display:flex; gap:10px; justify-content:flex-end}
+  .mbtn{border:none; border-radius:99px; padding:9px 16px; font-size:13.5px; font-weight:600}
+  .mbtn.ghost{background:#efe9d8; color:var(--navy)}
+  .mbtn.danger{background:var(--no); color:#fff}
+
+  @media(max-width:620px){
+    .week{grid-template-columns:repeat(5,1fr); gap:5px}
+    .day{padding:8px 4px}
+    .day .nm{font-size:10.5px}
+    .day .em{font-size:18px}
+    .match{grid-template-columns:1fr}
+    .col.defs{margin-top:4px}
+    .hero-top{flex-direction:column}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Escola Projeto Lápis de Cor · 7º Ano</p>
+        <h1>Semana de Provas — P2 · 2º Trimestre</h1>
+        <p class="sub">17 a 21 de agosto · uma prova por dia. Revise, responda no app e ganhe XP, sequências e medalhas.</p>
+      </div>
+      <button class="reset-btn" id="btnReset">↺ Recomeçar</button>
+    </div>
+
+    <div class="status">
+      <div class="level-card">
+        <div class="level-emb" id="lvlEmb">🌱</div>
+        <div class="level-meta">
+          <div class="level-rank" id="lvlRank">Iniciante</div>
+          <div class="level-sub" id="lvlSub">0 XP · próxima patente em 100</div>
+          <div class="level-track"><i id="lvlFill"></i></div>
+        </div>
+      </div>
+      <div class="streak-card">
+        <span class="streak-flame" id="flame">🔥</span>
+        <div><div class="streak-num" id="streakNum">0</div><div class="streak-lbl">sequência<br>de acertos</div></div>
+      </div>
+    </div>
+
+    <div class="week" id="week"></div>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="section-title">Escolha a matéria</div>
+    <div class="cards" id="cards"></div>
+  </section>
+  <section id="subjectView"></section>
+</main>
+
+<footer>
+  Feito para revisar em casa · responda no próprio app, confira as resoluções e complete as 4 atividades de cada matéria para ganhar a medalha 🥇
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Recomeçar do zero?</h3>
+    <p>Isso apaga todo o seu progresso, o XP, as medalhas e as respostas que você escreveu. Não dá para desfazer.</p>
+    <div class="modal-row">
+      <button class="mbtn ghost" id="mCancel">Cancelar</button>
+      <button class="mbtn danger" id="mConfirm">Sim, apagar tudo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var SUBJECTS = [
+  /* ---------------- PORTUGUÊS ---------------- */
+  {
+    id:"port", nome:"L. Portuguesa", em:"📖", acc:"var(--port)", dow:"Seg", dt:"17/08",
+    desc:"Tipos de predicado, transitividade verbal, plural de verbos irregulares e poema visual.",
+    resumo:[
+      {t:"Tipos de predicado", h:[
+        "<k>Predicado nominal</k>: verbo de ligação + predicativo do sujeito. Ex.: <i>Eu sou o professor.</i>",
+        "<k>Predicado verbal</k>: verbo de ação, sem predicativo. Ex.: <i>Eu ouvi suas palavras.</i>",
+        "<k>Predicado verbo-nominal</k>: verbo de ação + predicativo do sujeito. Ex.: <i>Ele começou a leitura animado.</i>"
+      ]},
+      {t:"Transitividade verbal", h:[
+        "<k>Verbo intransitivo</k> não precisa de complemento para fazer sentido. <k>Verbo transitivo</k> precisa de um ou mais complementos.",
+        "O mesmo verbo pode mudar de transitividade conforme o contexto: “O ano mal começou” (intransitivo) x “Começaram a viagem” (transitivo).",
+        "<b>VTD</b> (transitivo direto) liga-se ao objeto direto sem preposição; <b>VTI</b> (transitivo indireto) exige preposição, ligando-se ao objeto indireto; <b>VTDI</b> tem os dois complementos ao mesmo tempo."
+      ]},
+      {t:"Plural dos verbos ter, vir, ver, crer, ler e dar", h:[
+        "No presente do indicativo, <k>ver, crer, ler</k> (e compostos) são acentuados na 3ª pessoa do singular e dobram o “e” no plural: ele vê / eles veem.",
+        "<k>Ter e vir</k> são acentuados na 3ª pessoa do plural, mas não no singular: ele tem / eles têm.",
+        "O verbo <k>dar</k> recebe acento circunflexo na 3ª pessoa do singular do subjuntivo/imperativo e dobra o “e” no plural: dê / deem."
+      ]},
+      {t:"Poema visual", h:[
+        "<k>Poemas visuais</k> combinam linguagem verbal e não verbal, priorizando a dimensão visual — a disposição das palavras no espaço é parte do sentido.",
+        "Diferem dos poemas convencionais por não seguir versos/estrofes alinhados à esquerda; podem até dispensar palavras, usando só recursos gráficos.",
+        "O <k>Concretismo</k> (Brasil, década de 1950 — Augusto de Campos, Haroldo de Campos, Décio Pignatari) influenciou diretamente essa forma de poesia."
+      ]}
+    ],
+    quiz:[
+      {q:"O predicado formado por verbo de ligação + predicativo do sujeito é chamado de:", o:["Predicado verbal","Predicado nominal","Predicado verbo-nominal","Predicado composto"], a:1,
+       e:"Verbo de ligação (como “ser”) + predicativo caracteriza o predicado nominal."},
+      {q:"Em “As pessoas começaram a viagem”, o verbo “começar” é:", o:["Intransitivo","Transitivo, pois tem complemento","De ligação","Impessoal"], a:1,
+       e:"Aqui “começar” exige complemento (“a viagem”), então é transitivo nesse contexto."},
+      {q:"No presente do indicativo, a forma correta de “ver” na 3ª pessoa do plural é:", o:["Vem","Veem","Vêm","Vejam"], a:1,
+       e:"Ver dobra o “e” no plural do presente do indicativo: eles veem."},
+      {q:"Um verbo que liga o objeto direto sem preposição é chamado de:", o:["VTI","VTD","VL (verbo de ligação)","VTDI"], a:1,
+       e:"VTD (transitivo direto) liga-se ao complemento diretamente, sem preposição."},
+      {q:"O que caracteriza principalmente um poema visual?", o:["Rima obrigatória em todos os versos","A prioridade da dimensão visual e a disposição não convencional das palavras","O uso exclusivo de prosa","A ausência total de sentido"], a:1,
+       e:"Poemas visuais priorizam o aspecto visual, explorando a disposição das palavras no espaço."}
+    ],
+    match:[
+      {t:"Predicado nominal", d:"Verbo de ligação + predicativo do sujeito"},
+      {t:"Verbo transitivo direto (VTD)", d:"Liga-se ao objeto direto sem preposição"},
+      {t:"Verbo transitivo indireto (VTI)", d:"Liga-se ao objeto indireto por meio de preposição"},
+      {t:"“Eles têm”", d:"Forma correta do verbo ter na 3ª pessoa do plural do presente"},
+      {t:"Concretismo", d:"Movimento brasileiro dos anos 1950 que influenciou o poema visual"}
+    ],
+    ex:[
+      {q:"Classifique o predicado de “O curso de atuação demanda esforço.”",
+       s:["<b>1.</b> O verbo “demandar” é verbo de ação, sem predicativo do sujeito.","<b>2.</b> Isso caracteriza predicado verbal."],
+       ans:"Predicado verbal."},
+      {q:"Classifique o predicado de “Ele começou a leitura animado.”",
+       s:["<b>1.</b> Há verbo de ação (“começou”) e um predicativo do sujeito (“animado”).","<b>2.</b> Isso é predicado verbo-nominal."],
+       ans:"Predicado verbo-nominal."},
+      {q:"Identifique o objeto direto e o objeto indireto em “Carlos enviou uma mensagem à namorada.”",
+       s:["<b>1.</b> “Uma mensagem” liga-se ao verbo sem preposição → objeto direto.","<b>2.</b> “À namorada” liga-se por preposição (a) → objeto indireto."],
+       ans:"Objeto direto: uma mensagem; objeto indireto: à namorada."},
+      {q:"Complete corretamente: “Eles ___ (crer) nas palavras do técnico.”",
+       s:["<b>1.</b> Crer segue o mesmo padrão de ver/ler no plural.","<b>2.</b> Dobra-se o “e”: creem."],
+       ans:"Creem."},
+      {q:"Complete corretamente: “Quero que vocês ___ (dar) o exemplo certo.”",
+       s:["<b>1.</b> É o subjuntivo do verbo dar, plural.","<b>2.</b> Dobra-se o “e”: deem."],
+       ans:"Deem."},
+      {q:"Reescreva usando pronome oblíquo como objeto direto: “Ivan excluiu seu colega da lista.”",
+       s:["<b>1.</b> “Seu colega” é o objeto direto.","<b>2.</b> Substitui-se por “o”: Ivan excluiu-o da lista."],
+       ans:"“Ivan excluiu-o da lista.”"},
+      {q:"O verbo “comer” em “Eu comi” é transitivo ou intransitivo? Justifique.",
+       s:["<b>1.</b> Sozinho, “comi” já faz sentido completo.","<b>2.</b> Não exige complemento obrigatório neste uso: é intransitivo."],
+       ans:"Intransitivo (a oração já tem sentido completo sem complemento)."},
+      {q:"O que diferencia um poema visual de um poema tradicional quanto à forma?",
+       s:["<b>1.</b> O poema tradicional organiza-se em versos/estrofes alinhados.","<b>2.</b> O poema visual explora a disposição espacial das palavras, podendo até dispensar texto verbal."],
+       ans:"O poema visual prioriza a dimensão visual e a disposição não convencional das palavras no espaço."},
+      {q:"Cite os três poetas fundadores do Concretismo no Brasil.",
+       s:["<b>1.</b> O movimento surgiu na década de 1950.","<b>2.</b> Seus fundadores foram Augusto de Campos, Haroldo de Campos e Décio Pignatari."],
+       ans:"Augusto de Campos, Haroldo de Campos e Décio Pignatari."},
+      {q:"Classifique quanto à transitividade: “O engenheiro tem um projeto interessante.”",
+       s:["<b>1.</b> “Tem” exige complemento (“um projeto interessante”) para fazer sentido completo.","<b>2.</b> O complemento vem sem preposição."],
+       ans:"Verbo transitivo direto (VTD)."}
+    ]
+  },
+
+  /* ---------------- HISTÓRIA ---------------- */
+  {
+    id:"hist", nome:"História", em:"🏛️", acc:"var(--hist)", dow:"Ter", dt:"18/08",
+    desc:"Os espanhóis na América: conquista dos impérios asteca e inca, colonização e trabalho indígena.",
+    resumo:[
+      {t:"A dominação colonial espanhola", h:[
+        "Os espanhóis usaram armas, alianças com povos indígenas rivais dos grandes impérios, missionários católicos e crenças nativas para impor sua dominação.",
+        "Onde havia poder centralizado (impérios <k>asteca</k> e <k>inca</k>), a conquista foi rápida assim que o centro caiu. Onde os povos eram dispersos (como maias), a dominação foi longa e incompleta.",
+        "No Caribe, os <b>tainos</b> inicialmente se aliaram aos espanhóis contra inimigos indígenas, mas a aliança logo virou dominação — agravada por doenças (varíola, sarampo) contra as quais não tinham imunidade."
+      ]},
+      {t:"A queda dos impérios asteca e inca", h:[
+        "<k>Hernán Cortés</k> aliou-se a povos rivais dos astecas (como Tlaxcala) e, com apoio de dezenas de altepetl, conquistou <b>Tenochtitlán</b> em 1521 — decisivo foi o sistema de alianças, além de armas de fogo, cavalos e doenças trazidas pelos europeus.",
+        "<k>Francisco Pizarro</k> aproveitou a guerra civil entre os irmãos Atahualpa e Huáscar pelo trono inca, capturou e executou Atahualpa, e tomou Cuzco e Quito, fundando Lima em 1535.",
+        "Houve resistência indígena: o líder inca <b>Manco Cápac</b> refugiou-se em Vilcabamba; o movimento pacífico <b>Taqui Ongo</b> pregava a dança para despertar as divindades andinas; os <b>mapuches</b>, no Chile, resistiram com sucesso por séculos."
+      ]},
+      {t:"Administração colonial e economia", h:[
+        "A colonização seguiu o <k>exclusivo metropolitano</k>: colônias só podiam comercializar com a metrópole. Órgãos como a <b>Casa de Contratação</b> (1503) e o <b>Conselho das Índias</b> (1524) administravam o sistema.",
+        "O território foi dividido em <k>vice-reinos</k> (Nova Espanha, 1535; Peru, 1543), com vice-reis representando o rei; o <b>cabildo</b> era o conselho municipal local.",
+        "A <b>mineração de prata</b> foi a atividade mais lucrativa, com destaque para as minas de <k>Potosí</k> (Bolívia atual, descobertas em 1545) — um quinto da produção ia para a Coroa espanhola."
+      ]},
+      {t:"Trabalho e sociedade nas colônias espanholas", h:[
+        "A mão de obra indígena foi explorada via <k>encomienda</k> (tributo pago com trabalho) e <k>mita</k> (recrutamento para trabalho temporário, sobretudo nas minas).",
+        "As condições nas minas de prata eram extremas: temperaturas altas, pouco oxigênio, risco de doenças pulmonares — Potosí era chamada de “boca do inferno”.",
+        "A sociedade colonial se dividia em cinco grupos: <k>espanhóis (chapetones)</k>, <k>criollos</k> (espanhóis nascidos na América), <k>mestiços</k>, <k>indígenas</k> e <k>africanos escravizados</k> — hierarquizados pelo critério de “pureza de sangue” combinado com o local de nascimento."
+      ]}
+    ],
+    quiz:[
+      {q:"O que foi decisivo para a vitória espanhola sobre o Império Asteca em Tenochtitlán?", o:["O uso exclusivo de armas de fogo","O sistema de alianças com povos indígenas rivais dos astecas","A ausência total de resistência indígena","O apoio militar português"], a:1,
+       e:"Cortés contou com o apoio de cerca de 50 altepetl rivais dos astecas — decisivo para a conquista."},
+      {q:"A mita, instituição usada pelos espanhóis para explorar o trabalho indígena, tinha origem:", o:["Espanhola","Portuguesa","Inca, adaptada pelos colonizadores","Africana"], a:2,
+       e:"A mita era uma instituição de origem inca, adaptada pelos espanhóis para recrutar trabalhadores."},
+      {q:"Os criollos, na sociedade colonial espanhola, eram:", o:["Espanhóis nascidos na Espanha","Descendentes de espanhóis nascidos na América","Indígenas convertidos ao catolicismo","Africanos escravizados livres"], a:1,
+       e:"Criollos eram filhos de espanhóis, mas nascidos na América — o que limitava seu acesso aos cargos mais altos."},
+      {q:"As minas de Potosí, uma das mais ricas do mundo nos séculos XVI-XVII, localizavam-se:", o:["No atual México","Na atual Bolívia","No atual Peru","Na atual Colômbia"], a:1,
+       e:"Potosí fica no território da atual Bolívia, que na época pertencia ao Vice-Reino do Peru."},
+      {q:"O movimento indígena pacífico Taqui Ongo pregava que era preciso:", o:["Se converter imediatamente ao catolicismo","Dançar para despertar as huacas e vencer o Deus cristão","Se aliar permanentemente aos espanhóis","Abandonar a região do Peru"], a:1,
+       e:"O Taqui Ongo pregava a dança ritual para despertar as divindades andinas e restabelecer a ordem anterior à colonização."}
+    ],
+    match:[
+      {t:"Encomienda", d:"Instituição que autorizava cobrar tributo pago em trabalho indígena"},
+      {t:"Vice-reino", d:"Divisão administrativa da América espanhola, comandada por um vice-rei"},
+      {t:"Criollo", d:"Descendente de espanhóis nascido na América"},
+      {t:"Hernán Cortés", d:"Conquistador que derrotou o Império Asteca em 1521"},
+      {t:"Mapuches", d:"Povo indígena do Chile que resistiu com sucesso à dominação espanhola"}
+    ],
+    ex:[
+      {q:"Explique por que a resistência mapuche, no Chile, teve mais sucesso do que a de outros povos.",
+       s:["<b>1.</b> Os mapuches aperfeiçoaram suas armas.","<b>2.</b> Também se apropriaram de uma prática espanhola: o uso de cavalos, fortalecendo sua resistência."],
+       ans:"Adaptaram-se militarmente, aperfeiçoando armas e incorporando o cavalo, o que fortaleceu sua resistência por décadas."},
+      {q:"Diferencie encomienda e mita.",
+       s:["<b>1.</b> Encomienda: tributo pago por indígenas em trabalho, sob encomenderos que também catequizavam.","<b>2.</b> Mita: recrutamento temporário (geralmente 4 meses) de trabalhadores, sobretudo para as minas."],
+       ans:"Encomienda era a cobrança de tributo em trabalho por um encomendero; mita era o recrutamento temporário de trabalhadores para tarefas específicas, como a mineração."},
+      {q:"Cite dois motivos, além das armas, que explicam a derrota do Império Asteca.",
+       s:["<b>1.</b> Alianças com povos indígenas rivais dos astecas.","<b>2.</b> Doenças trazidas pelos europeus, que dizimaram a população."],
+       ans:"Alianças indígenas contra os astecas e a disseminação de doenças europeias entre a população nativa."},
+      {q:"O que era o exclusivo metropolitano?",
+       s:["<b>1.</b> Uma política que restringia o comércio colonial.","<b>2.</b> As colônias só podiam comercializar oficialmente com sua própria metrópole."],
+       ans:"Era a política que obrigava as colônias a comerciar exclusivamente com sua metrópole (Espanha ou Portugal)."},
+      {q:"Descreva as condições de trabalho dos indígenas nas minas de prata.",
+       s:["<b>1.</b> Temperaturas extremas, umidade, escuridão e pouco oxigênio.","<b>2.</b> Risco de doenças pulmonares e acidentes — daí o apelido “boca do inferno”."],
+       ans:"Condições extremamente duras: calor, umidade, falta de oxigênio, risco de doenças pulmonares e acidentes."},
+      {q:"Como a Coroa espanhola lucrava diretamente com a mineração de prata?",
+       s:["<b>1.</b> Cobrava o “quinto”, um imposto sobre a produção mineral.","<b>2.</b> A prata era registrada e taxada na Casa de Contratação, em Sevilha."],
+       ans:"Por meio do imposto do quinto sobre a prata extraída, cobrado e registrado na Casa de Contratação."},
+      {q:"Explique a hierarquia social baseada na “pureza de sangue” combinada ao local de nascimento.",
+       s:["<b>1.</b> Mesmo sendo filho de nobre espanhol, um criollo nascia na América.","<b>2.</b> Isso, por si só, já limitava seu acesso aos cargos mais altos da administração colonial."],
+       ans:"O local de nascimento (América x Espanha) determinava privilégios, mesmo entre pessoas de mesma origem étnica — os criollos eram sistematicamente preteridos."},
+      {q:"Qual foi o papel de Malinche na conquista do Império Asteca?",
+       s:["<b>1.</b> Era uma jovem indígena que serviu de intérprete a Hernán Cortés.","<b>2.</b> Isso foi fundamental para a comunicação e as alianças espanholas com povos locais."],
+       ans:"Atuou como intérprete de Cortés, sendo peça-chave na comunicação e nas alianças que garantiram a conquista."},
+      {q:"Por que a aliança inicial entre os tainos e os espanhóis, no Caribe, não durou?",
+       s:["<b>1.</b> Os tainos perceberam que os espanhóis queriam conquistar suas terras, não só comerciar.","<b>2.</b> As relações comerciais foram se transformando em trabalho forçado."],
+       ans:"Porque os espanhóis passaram de parceiros comerciais a conquistadores, impondo trabalho forçado sobre os tainos."},
+      {q:"O que eram os altepetl no contexto do Império Asteca?",
+       s:["<b>1.</b> Eram os grupos étnico-territoriais submetidos ao domínio político e tributário asteca.","<b>2.</b> O descontentamento desses grupos foi aproveitado pelos espanhóis para formar alianças."],
+       ans:"Eram os grupos étnico-territoriais dominados pelo Império Asteca, muitos dos quais se aliaram aos espanhóis por descontentamento com essa dominação."}
+    ]
+  },
+
+  /* ---------------- GEOGRAFIA ---------------- */
+  {
+    id:"geo", nome:"Geografia", em:"🌍", acc:"var(--geo)", dow:"Qua", dt:"19/08",
+    desc:"Redes de transporte e comunicação, natureza da Região Norte, organização do espaço e meio ambiente.",
+    resumo:[
+      {t:"Redes de transporte e comunicação", h:[
+        "Uma <k>rede de transportes</k> é o conjunto de vias (rodovias, ferrovias, hidrovias, portos, aeroportos) que conecta lugares, permitindo a circulação de pessoas e mercadorias.",
+        "No Brasil, predomina historicamente o <k>modal rodoviário</k>, embora seja mais caro por longas distâncias que o ferroviário ou o hidroviário — reflexo de escolhas históricas de investimento.",
+        "<b>Redes de comunicação</b> (internet, telefonia, satélites) reduzem distâncias e integram regiões; sua distribuição, porém, é desigual — áreas remotas, como a Amazônia, ainda enfrentam limitações de conectividade e infraestrutura."
+      ]},
+      {t:"Natureza da Região Norte", h:[
+        "A Região Norte reúne <b>7 estados</b> (AC, AP, AM, PA, RO, RR, TO) e tem a maior extensão territorial do país. Predomina <k>relevo de baixas altitudes</k> (depressões e planícies), exceto no Planalto das Guianas (Pico da Neblina, ponto mais alto do Brasil).",
+        "A <k>região hidrográfica amazônica</k> concentra cerca de 20% da água doce do planeta; os rios são a principal via de transporte e fonte de subsistência.",
+        "A <b>Floresta Amazônica</b> tem matas de inundação (igapó, várzea) e de terra firme; o clima é <k>equatorial úmido</k>, com altas temperaturas e chuvas intensas o ano todo."
+      ]},
+      {t:"Organização do espaço amazônico", h:[
+        "A ocupação histórica passou pelo <k>ciclo da borracha</k> (fim do séc. XIX–início do XX), depois pelos <b>projetos de integração</b> do governo (rodovias BR-153, BR-364, na década de 1950 em diante) e pelo <k>extrativismo mineral</k> (Projeto Grande Carajás, ferro).",
+        "A <b>Zona Franca de Manaus</b> (fim dos anos 1960) atraiu indústrias com isenção de impostos, tornando Manaus o grande polo industrial e urbano da região.",
+        "Outras atividades: garimpo (com riscos de contaminação por mercúrio), agropecuária (soja, gado, bubalinos em Marajó) e turismo/ecoturismo."
+      ]},
+      {t:"Sociedade e meio ambiente", h:[
+        "O <k>desmatamento</k> se concentra no chamado <b>arco do desmatamento</b> (do Maranhão ao Acre); cerca de 40% da mata original já foi derrubada.",
+        "Causas principais: expansão agropecuária, extração ilegal de madeira, mineração e construção de hidrelétricas (que exigem alagar grandes áreas, deslocando comunidades).",
+        "Mitos comuns a desmistificar: a Amazônia <b>não</b> é “o pulmão do mundo” de forma simplista (à noite consome O₂ e libera CO₂ na decomposição); e a <b>maioria da população</b> da região vive em cidades, não na floresta — a Região Norte é fortemente urbanizada."
+      ]}
+    ],
+    quiz:[
+      {q:"No Brasil, o modal de transporte historicamente predominante é o:", o:["Ferroviário","Hidroviário","Rodoviário","Aéreo"], a:2,
+       e:"O transporte rodoviário predomina no Brasil, mesmo sendo mais caro que outros modais em longas distâncias."},
+      {q:"O ponto mais alto do Brasil, o Pico da Neblina, está localizado no:", o:["Planalto Central","Planalto das Guianas","Planalto Atlântico","Pantanal"], a:1,
+       e:"O Pico da Neblina fica no Planalto das Guianas, no norte de Roraima."},
+      {q:"A Zona Franca de Manaus foi criada com o objetivo de:", o:["Proibir a atividade industrial na região","Atrair indústrias por meio de isenção de impostos","Aumentar o desmatamento controlado","Restringir o comércio exterior"], a:1,
+       e:"A isenção de impostos de importação atraiu empresas industriais para Manaus."},
+      {q:"O “arco do desmatamento” na Amazônia se concentra:", o:["No centro da floresta, longe de estradas","Nas margens sul e leste da Amazônia Legal","Apenas no estado do Amazonas","No litoral do Pará"], a:1,
+       e:"O arco do desmatamento vai do Maranhão ao Acre, nas margens sul e leste da Amazônia Legal."},
+      {q:"Sobre a população da Região Norte, é correto afirmar que:", o:["A maioria vive isolada na floresta","A maioria vive em cidades; a região é fortemente urbanizada","Não há nenhuma cidade grande na região","Toda a população é ribeirinha"], a:1,
+       e:"Apesar da imagem de floresta, a Região Norte tem alta taxa de urbanização, com a maioria vivendo em cidades."}
+    ],
+    match:[
+      {t:"Rede de transportes", d:"Conjunto de vias que conecta lugares para circulação de pessoas e cargas"},
+      {t:"Amazônia Legal", d:"Área brasileira que inclui a Região Norte, parte do MT e do MA"},
+      {t:"Zona Franca de Manaus", d:"Área de incentivo fiscal que atraiu indústrias para o Amazonas"},
+      {t:"Arco do desmatamento", d:"Faixa de maior devastação, do Maranhão ao Acre"},
+      {t:"Mata de igapó", d:"Vegetação de áreas constantemente alagadas às margens dos rios"}
+    ],
+    ex:[
+      {q:"Por que os rios são tão importantes como via de transporte na Região Norte?",
+       s:["<b>1.</b> O relevo de planície facilita a navegação por longos trechos.","<b>2.</b> Em muitas áreas, o barco é o único meio de transporte de pessoas e cargas."],
+       ans:"Porque atravessam áreas de planície, sem grandes desníveis, e em muitos locais são o único meio de transporte disponível."},
+      {q:"Explique por que a Amazônia não pode ser chamada, de forma simplista, de “pulmão do mundo”.",
+       s:["<b>1.</b> À noite, as plantas absorvem O₂ e não fazem fotossíntese.","<b>2.</b> Na decomposição, a floresta também libera CO₂, reduzindo o saldo líquido de oxigênio produzido."],
+       ans:"Porque à noite a floresta consome oxigênio, e a decomposição da matéria orgânica libera CO₂, reduzindo bastante o saldo real de produção de oxigênio."},
+      {q:"O que motivou o ciclo da borracha na Amazônia e por que ele entrou em declínio?",
+       s:["<b>1.</b> A exploração do látex das seringueiras impulsionou a economia e a migração para a região.","<b>2.</b> A partir de 1920, países asiáticos passaram a produzir látex e tomaram o mercado internacional."],
+       ans:"Foi motivado pela exportação de látex/borracha; entrou em declínio com a concorrência da produção asiática a partir da década de 1920."},
+      {q:"Cite dois impactos socioambientais da construção de hidrelétricas na Amazônia.",
+       s:["<b>1.</b> Alagamento de grandes áreas, já que o relevo é predominantemente plano.","<b>2.</b> Deslocamento de comunidades ribeirinhas e indígenas, nem sempre com suas necessidades respeitadas."],
+       ans:"Alagamento de extensas áreas e deslocamento forçado de comunidades locais, muitas vezes sem considerar suas reais necessidades."},
+      {q:"Diferencie mata de igapó e mata de várzea.",
+       s:["<b>1.</b> Igapó: áreas constantemente alagadas, árvores menores.","<b>2.</b> Várzea: alaga só no período de cheias, com espécies de maior porte."],
+       ans:"Igapó fica permanentemente alagado; várzea alaga apenas nas cheias e tem árvores maiores."},
+      {q:"Explique a diferença entre Região Norte, Amazônia Internacional e Amazônia Legal.",
+       s:["<b>1.</b> Região Norte é a divisão política brasileira (7 estados).","<b>2.</b> Amazônia Internacional cruza vários países; Amazônia Legal é uma delimitação administrativa brasileira que inclui parte do MT e MA além da Região Norte."],
+       ans:"Região Norte é a divisão político-administrativa; Amazônia Internacional se estende por vários países da América do Sul; Amazônia Legal é uma área definida pelo governo brasileiro, maior que a Região Norte."},
+      {q:"Como o garimpo pode contaminar rios e pessoas na Amazônia?",
+       s:["<b>1.</b> Usa mercúrio para separar o ouro de outros minerais.","<b>2.</b> O mercúrio evapora e contamina o ambiente e a população que usa a água dos rios."],
+       ans:"O mercúrio usado no processo de garimpagem contamina rios e pode intoxicar trabalhadores e populações ribeirinhas."},
+      {q:"Cite duas atividades econômicas atuais da Região Norte além do extrativismo.",
+       s:["<b>1.</b> Indústria (Zona Franca de Manaus).","<b>2.</b> Turismo/ecoturismo e agropecuária."],
+       ans:"Indústria (Zona Franca de Manaus) e turismo/ecoturismo, além da agropecuária."},
+      {q:"Por que a expansão de redes de comunicação é mais desafiadora na Região Norte?",
+       s:["<b>1.</b> Grandes distâncias e áreas de floresta densa dificultam a infraestrutura.","<b>2.</b> Isso resulta em conectividade desigual entre cidades e áreas remotas/ribeirinhas."],
+       ans:"As grandes distâncias, a floresta densa e a baixa densidade populacional em algumas áreas dificultam a instalação de infraestrutura de comunicação."},
+      {q:"Qual é a relação entre o regime de cheias dos rios e a agricultura ribeirinha?",
+       s:["<b>1.</b> As cheias trazem sedimentos que fertilizam o solo das várzeas.","<b>2.</b> Isso permite um cultivo mais produtivo quando o nível da água baixa."],
+       ans:"As cheias fertilizam naturalmente o solo das várzeas com sedimentos, tornando-o mais fértil para agricultura quando a água baixa."}
+    ]
+  },
+
+  /* ---------------- CIÊNCIAS ---------------- */
+  {
+    id:"cien", nome:"Ciências", em:"🧬", acc:"var(--cien)", dow:"Sex", dt:"21/08",
+    desc:"O que é saúde, saúde individual/pública/coletiva/única, indicadores de saúde e sistema imunológico.",
+    resumo:[
+      {t:"O que é saúde?", h:[
+        "Segundo a <k>OMS</k>, saúde não é apenas ausência de doença — envolve <b>bem-estar físico, mental e social</b>.",
+        "Fatores individuais (higiene, alimentação, vacinação em dia) se somam a fatores coletivos, que dependem de políticas públicas (água/ar limpos, postos de saúde, campanhas de vacinação em massa).",
+        "A saúde é uma construção <k>complexa e dinâmica</k>, que exige ações conjuntas de indivíduos, comunidades e governos."
+      ]},
+      {t:"Saúde pública, coletiva e única no Brasil", h:[
+        "A <k>reforma sanitária</k> (anos 1970) resultou na criação do <b>SUS</b> (Sistema Único de Saúde), com a saúde reconhecida como direito de todos na Constituição de 1988.",
+        "O SUS é <k>descentralizado</k> (gestão federal, estadual e municipal) e baseado num conceito amplo de saúde, que inclui educação, lazer e saneamento — essa abordagem é chamada de <b>saúde coletiva</b>.",
+        "A <k>saúde única</k> reconhece a interconexão entre saúde humana, animal e ambiental — cerca de 60% das doenças humanas são <b>zoonoses</b> (ex.: raiva, gripe aviária, covid-19)."
+      ]},
+      {t:"Indicadores de saúde", h:[
+        "<k>Taxa de incidência</k> mede o número de casos de uma doença numa população em determinado período — útil para monitorar epidemias.",
+        "<k>Taxa de mortalidade infantil</k> mede mortes de menores de 1 ano por mil nascidos vivos — caiu de ~147 (1940) para ~11 (2021) no Brasil, graças a saneamento, vacinação e aleitamento materno.",
+        "<b>Expectativa de vida</b> reflete a qualidade geral da saúde e das condições socioeconômicas de uma população; no Brasil, subiu de ~45 anos (1940) para ~77 anos (2021)."
+      ]},
+      {t:"Sistema imunológico e vacinação", h:[
+        "O sistema imunológico é formado por <k>glóbulos brancos</k> (leucócitos) e órgãos linfáticos (timo, baço, tonsilas, linfonodos, medula óssea).",
+        "<k>Imunidade inata</k> vem ao nascer (via mãe); <k>imunidade adquirida</k> se desenvolve após contato com antígenos — o sistema imunológico amadurece por volta dos 12 anos.",
+        "<b>Vacinas</b> preparam o organismo com vírus/bactérias mortos, atenuados ou inativos (ou partes deles); <b>soros</b> já contêm anticorpos prontos, usados em emergências (picadas de animais peçonhentos). A <k>imunização de rebanho</k> protege quem não pode se vacinar, desde que uma parte suficiente da população esteja imunizada."
+      ]}
+    ],
+    quiz:[
+      {q:"Segundo a OMS, saúde é definida como:", o:["Apenas a ausência de doenças","Bem-estar físico, mental e social","Somente acesso a hospitais","Ausência de vacinação"], a:1,
+       e:"A OMS define saúde de forma ampla, incluindo bem-estar físico, mental e social, não só a ausência de doença."},
+      {q:"O SUS foi criado com base em qual conceito de saúde?", o:["Saúde restrita ao hospital","Saúde coletiva, que inclui educação, lazer e saneamento","Saúde exclusivamente privada","Saúde apenas curativa"], a:1,
+       e:"O SUS se baseia num conceito amplo, a saúde coletiva, indo além do tratamento de doenças."},
+      {q:"A taxa de mortalidade infantil mede:", o:["Mortes de idosos por mil habitantes","Mortes de menores de 1 ano por mil nascidos vivos","Casos de gripe por ano","Número de vacinas aplicadas"], a:1,
+       e:"É o número de óbitos de crianças com menos de um ano, por mil nascidos vivos, em determinado período."},
+      {q:"A imunidade que o bebê recebe da mãe antes de ter contato com antígenos é chamada de:", o:["Imunidade adquirida","Imunidade inata","Imunidade artificial","Imunidade coletiva"], a:1,
+       e:"Imunidade inata é aquela que já vem com o recém-nascido, transmitida pela mãe, independente de contato prévio com antígenos."},
+      {q:"Para que a imunização de rebanho funcione, é necessário que:", o:["Ninguém se vacine","Apenas idosos se vacinem","Uma porcentagem suficiente da população esteja vacinada","Só crianças se vacinem"], a:2,
+       e:"A imunidade coletiva depende de uma parcela suficiente da população vacinada para reduzir a circulação do agente infeccioso."}
+    ],
+    match:[
+      {t:"SUS", d:"Sistema Único de Saúde, criado após a reforma sanitária brasileira"},
+      {t:"Saúde única", d:"Conceito que integra saúde humana, animal e ambiental"},
+      {t:"Zoonose", d:"Doença transmitida de animais para seres humanos"},
+      {t:"Taxa de incidência", d:"Número de casos de uma doença numa população em certo período"},
+      {t:"Soro", d:"Contém anticorpos prontos, usado em emergências como picadas de animais"}
+    ],
+    ex:[
+      {q:"Explique por que saúde não é apenas “ausência de doença”, segundo a OMS.",
+       s:["<b>1.</b> A definição da OMS inclui bem-estar físico, mental e social.","<b>2.</b> Uma pessoa sem doença diagnosticada pode ainda não estar plenamente saudável nesses outros aspectos."],
+       ans:"Porque saúde envolve bem-estar físico, mental e social — não apenas a ausência de doenças diagnosticadas."},
+      {q:"O que foi a reforma sanitária e qual sua principal conquista?",
+       s:["<b>1.</b> Foi um movimento dos anos 1970 por melhores condições de saúde pública.","<b>2.</b> Resultou na criação do SUS e no reconhecimento constitucional da saúde como direito de todos."],
+       ans:"Foi o movimento que resultou na criação do SUS e no reconhecimento do direito universal à saúde na Constituição de 1988."},
+      {q:"Dê um exemplo de zoonose e explique como ela é transmitida aos seres humanos.",
+       s:["<b>1.</b> A raiva é causada por um vírus que ataca mamíferos.","<b>2.</b> Pode ser transmitida por mordida de animal contaminado, como cães e gatos."],
+       ans:"Exemplo: raiva, transmitida pela saliva de animais infectados (como cães) por meio de mordida."},
+      {q:"Por que a taxa de mortalidade infantil caiu tanto no Brasil desde 1940?",
+       s:["<b>1.</b> Antibióticos e políticas de saúde pública combateram doenças infectocontagiosas.","<b>2.</b> Campanhas de vacinação, aleitamento materno e saneamento também contribuíram."],
+       ans:"Devido a antibióticos, vacinação, incentivo ao aleitamento materno e melhoria do saneamento básico."},
+      {q:"Diferencie imunidade inata de imunidade adquirida.",
+       s:["<b>1.</b> Inata: já vem ao nascer, via anticorpos maternos.","<b>2.</b> Adquirida: se desenvolve depois do nascimento, por contato com antígenos."],
+       ans:"Inata é a proteção que já vem ao nascer (via mãe); adquirida se desenvolve com o contato posterior com antígenos."},
+      {q:"Explique a diferença entre soro e vacina.",
+       s:["<b>1.</b> Soro já contém anticorpos prontos, usado em emergências.","<b>2.</b> Vacina estimula o próprio corpo a produzir seus anticorpos, criando memória imunológica."],
+       ans:"Soro fornece anticorpos já prontos (ação imediata); vacina estimula o corpo a produzir seus próprios anticorpos (proteção duradoura)."},
+      {q:"O que é imunização de rebanho e por que ela protege até quem não pode se vacinar?",
+       s:["<b>1.</b> É quando a maioria da população está vacinada contra uma doença.","<b>2.</b> Com menos pessoas suscetíveis, a doença circula menos, protegendo indiretamente os não vacinados."],
+       ans:"É a proteção coletiva obtida quando grande parte da população está vacinada, reduzindo a circulação da doença e protegendo indiretamente quem não pode se vacinar."},
+      {q:"Cite um indicador de saúde e explique o que ele revela sobre uma população.",
+       s:["<b>1.</b> Exemplo: expectativa de vida.","<b>2.</b> Reflete a qualidade do sistema de saúde e condições socioeconômicas e ambientais gerais."],
+       ans:"Exemplo: expectativa de vida, que reflete a qualidade do sistema de saúde e as condições gerais de vida da população."},
+      {q:"Por que valores altos de doenças de veiculação hídrica indicam problemas de saneamento?",
+       s:["<b>1.</b> Essas doenças estão ligadas à água contaminada.","<b>2.</b> Alta incidência geralmente indica saneamento básico, habitação e higiene insatisfatórios."],
+       ans:"Porque essas doenças se relacionam diretamente à qualidade da água, refletindo problemas de saneamento básico."},
+      {q:"Explique por que crianças até 12 anos são mais vulneráveis a infecções.",
+       s:["<b>1.</b> O sistema imunológico completa seu desenvolvimento por volta dos 12 anos.","<b>2.</b> Até lá, a imunidade adquirida ainda está em formação, com menos memória imunológica acumulada."],
+       ans:"Porque o sistema imunológico ainda está em desenvolvimento, completando sua maturação por volta dos 12 anos."}
+    ]
+  },
+
+  /* ---------------- MATEMÁTICA ---------------- */
+  {
+    id:"mat", nome:"Matemática", em:"➗", acc:"var(--mat)", dow:"Qui", dt:"20/08",
+    desc:"Ângulos (consecutivos, complementares, suplementares, bissetriz, retas paralelas), polígonos, plano cartesiano e expressões algébricas.",
+    resumo:[
+      {t:"Ângulos consecutivos, adjacentes, complementares e suplementares", h:[
+        "<k>Ângulos consecutivos</k> têm o mesmo vértice e um lado em comum. <k>Ângulos adjacentes</k> são consecutivos e não têm pontos internos comuns (não se sobrepõem).",
+        "<k>Ângulos complementares</k>: a soma das medidas é <b>90°</b>. <k>Ângulos suplementares</k>: a soma das medidas é <b>180°</b>.",
+        "Ex.: se um ângulo mede 35°, seu complementar mede 55° (35+55=90) e seu suplementar mede 145° (35+145=180)."
+      ]},
+      {t:"Bissetriz de um ângulo", h:[
+        "A <k>bissetriz</k> é a semirreta que divide um ângulo em dois ângulos de medidas iguais, partindo do vértice.",
+        "Se um ângulo de 80° é dividido por sua bissetriz, cada parte mede 40°.",
+        "A bissetriz é uma ferramenta importante em construções geométricas e na resolução de problemas de simetria."
+      ]},
+      {t:"Retas paralelas cortadas por transversal, polígonos e plano cartesiano", h:[
+        "Duas retas paralelas cortadas por uma <k>transversal</k> formam 8 ângulos; os <b>correspondentes</b> são congruentes entre si, assim como os <b>opostos pelo vértice</b>.",
+        "<k>Polígono</k> é uma linha poligonal fechada e simples; pode ser <b>convexo</b> (todo segmento interno fica dentro dele) ou não convexo. <b>Regular</b> = todos os lados e ângulos iguais.",
+        "No <k>plano cartesiano</k>, um ponto é localizado por um par ordenado (x, y): x é a abscissa (eixo horizontal), y é a ordenada (eixo vertical)."
+      ]},
+      {t:"Expressões algébricas", h:[
+        "Uma <k>expressão algébrica</k> usa letras (variáveis) para representar números em fórmulas e generalizações — ex.: cálculo do IMC.",
+        "O <k>valor numérico</k> de uma expressão se obtém substituindo a letra por um número e efetuando as operações.",
+        "Usa-se a <k>propriedade distributiva</k> para simplificar somas de termos semelhantes: 3x + 2x = (3+2)x = 5x."
+      ]}
+    ],
+    quiz:[
+      {q:"Dois ângulos são complementares quando a soma de suas medidas é:", o:["90°","180°","360°","45°"], a:0,
+       e:"Complementares somam exatamente 90°."},
+      {q:"Se um ângulo mede 110°, seu suplementar mede:", o:["70°","80°","90°","250°"], a:0,
+       e:"Suplementares somam 180°; 180 − 110 = 70°."},
+      {q:"A bissetriz de um ângulo de 60° divide-o em duas partes de:", o:["60° cada","30° cada","90° cada","20° cada"], a:1,
+       e:"A bissetriz divide o ângulo ao meio: 60° ÷ 2 = 30°."},
+      {q:"Num par ordenado (x, y), o valor de x é chamado de:", o:["Ordenada","Abscissa","Origem","Vértice"], a:1,
+       e:"O primeiro valor do par ordenado, referente ao eixo horizontal, é a abscissa."},
+      {q:"Simplificando 4x + 3x, obtemos:", o:["7","7x","12x","x"], a:1,
+       e:"Usa-se a propriedade distributiva: 4x+3x=(4+3)x=7x."}
+    ],
+    match:[
+      {t:"Ângulos consecutivos", d:"Têm o mesmo vértice e um lado em comum"},
+      {t:"Ângulos complementares", d:"A soma de suas medidas é 90°"},
+      {t:"Bissetriz", d:"Semirreta que divide um ângulo em duas partes iguais"},
+      {t:"Ângulos correspondentes", d:"Formados por retas paralelas cortadas por transversal; são congruentes"},
+      {t:"Abscissa", d:"Primeira coordenada de um par ordenado, no eixo horizontal"}
+    ],
+    ex:[
+      {q:"Dois ângulos adjacentes e complementares somam quanto? Se um mede 25°, quanto mede o outro?",
+       s:["<b>1.</b> Complementares somam 90°.","<b>2.</b> 90 − 25 = 65°."],
+       ans:"Somam 90°; o outro ângulo mede 65°."},
+      {q:"Um ângulo mede 130°. Qual é o seu suplementar?",
+       s:["<b>1.</b> Suplementares somam 180°.","<b>2.</b> 180 − 130 = 50°."],
+       ans:"50°."},
+      {q:"A bissetriz de um ângulo de 90° divide-o em duas partes de quanto cada?",
+       s:["<b>1.</b> A bissetriz divide o ângulo ao meio.","<b>2.</b> 90° ÷ 2 = 45°."],
+       ans:"45° cada parte."},
+      {q:"Num feixe de retas paralelas cortadas por uma transversal, se um ângulo mede 70°, quanto mede seu correspondente?",
+       s:["<b>1.</b> Ângulos correspondentes são congruentes.","<b>2.</b> Logo, o correspondente também mede 70°."],
+       ans:"70° (ângulos correspondentes são congruentes)."},
+      {q:"Localize o ponto P(3, −2) no plano cartesiano: em que quadrante ele está?",
+       s:["<b>1.</b> x positivo, y negativo.","<b>2.</b> Isso corresponde ao 4º quadrante."],
+       ans:"4º quadrante (x positivo, y negativo)."},
+      {q:"Classifique um polígono de 6 lados iguais e 6 ângulos iguais.",
+       s:["<b>1.</b> Lados iguais → equilátero; ângulos iguais → equiângulo.","<b>2.</b> Tendo as duas condições, é um polígono regular (hexágono regular)."],
+       ans:"Hexágono regular."},
+      {q:"Simplifique a expressão: 5x + 2y + 3x + y.",
+       s:["<b>1.</b> Agrupe os termos semelhantes: (5x+3x) e (2y+y).","<b>2.</b> 5x+3x=8x; 2y+y=3y."],
+       ans:"8x + 3y."},
+      {q:"Calcule o valor numérico de 2a + 3b para a=4 e b=5.",
+       s:["<b>1.</b> Substitua: 2(4) + 3(5).","<b>2.</b> 8 + 15 = 23."],
+       ans:"23."},
+      {q:"Dois ângulos são adjacentes e suplementares. Se um mede 3x e o outro 2x, quanto vale x?",
+       s:["<b>1.</b> Suplementares somam 180°: 3x + 2x = 180.","<b>2.</b> 5x = 180 → x = 36."],
+       ans:"x = 36 (logo os ângulos medem 108° e 72°)."},
+      {q:"Escreva a expressão algébrica do perímetro de um triângulo equilátero de lado x, e calcule para x=7.",
+       s:["<b>1.</b> Perímetro = x+x+x = 3x.","<b>2.</b> Para x=7: 3×7=21."],
+       ans:"Perímetro = 3x; para x=7, perímetro = 21."}
+    ]
+  }
+];
+/* =========================================================
+   NÍVEIS / PATENTES
+   ========================================================= */
+var RANKS = [
+  {min:0,    nome:"Iniciante",  em:"🌱"},
+  {min:120,  nome:"Aprendiz",   em:"📗"},
+  {min:280,  nome:"Explorador", em:"🧭"},
+  {min:480,  nome:"Estudioso",  em:"📚"},
+  {min:720,  nome:"Craque",     em:"⭐"},
+  {min:1000, nome:"Mestre",     em:"🏆"}
+];
+function rankFor(xp){
+  var r = RANKS[0];
+  for(var i=0;i<RANKS.length;i++){ if(xp >= RANKS[i].min) r = RANKS[i]; }
+  return r;
+}
+function nextRank(xp){
+  for(var i=0;i<RANKS.length;i++){ if(xp < RANKS[i].min) return RANKS[i]; }
+  return null;
+}
+
+/* =========================================================
+   ESTADO + PERSISTÊNCIA
+   ========================================================= */
+var STORE_KEY = "rev7ano_p2_v1";
+var state = { xp:0, streak:0, best:0, done:{}, answers:{}, selfcheck:{} };
+
+function freshDone(){ var o={}; SUBJECTS.forEach(function(s){ o[s.id]={resumo:false,quiz:false,match:false,ex:false}; }); return o; }
+function loadState(){
+  try{ var raw=localStorage.getItem(STORE_KEY); if(raw) state=JSON.parse(raw); }catch(e){}
+  if(!state.done) state.done={};
+  SUBJECTS.forEach(function(s){ if(!state.done[s.id]) state.done[s.id]={resumo:false,quiz:false,match:false,ex:false}; });
+  if(typeof state.xp!=="number") state.xp=0;
+  if(typeof state.streak!=="number") state.streak=0;
+  if(typeof state.best!=="number") state.best=0;
+  if(!state.answers) state.answers={};
+  if(!state.selfcheck) state.selfcheck={};
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function wipeState(){
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  state={ xp:0, streak:0, best:0, done:freshDone(), answers:{}, selfcheck:{} };
+  saveState();
+}
+
+function subjProgress(id){
+  var d=state.done[id], k=["resumo","quiz","match","ex"], c=0;
+  k.forEach(function(x){ if(d[x]) c++; }); return Math.round(c/4*100);
+}
+function isMaster(id){ return subjProgress(id)===100; }
+
+function addXP(n,msg,isXpToast){
+  var beforeRank=rankFor(state.xp).nome;
+  state.xp+=n; saveState(); renderStatus();
+  var afterRank=rankFor(state.xp).nome;
+  if(msg) toast(msg, isXpToast);
+  if(afterRank!==beforeRank){
+    setTimeout(function(){ toast("Nova patente: "+rankFor(state.xp).em+" "+afterRank+"!", true); burstConfetti(70); }, 700);
+  }
+}
+function bumpStreak(){
+  state.streak++; if(state.streak>state.best) state.best=state.streak;
+  var bonus=0;
+  if(state.streak===3) bonus=5; else if(state.streak===5) bonus=10; else if(state.streak>0 && state.streak%10===0) bonus=20;
+  saveState(); renderStatus(); pulseFlame();
+  if(bonus){ addXP(bonus, "🔥 Sequência de "+state.streak+"! +"+bonus+" XP bônus", true); }
+}
+function breakStreak(){ state.streak=0; saveState(); renderStatus(); }
+
+function markDone(id,part){
+  if(!state.done[id][part]){
+    state.done[id][part]=true; saveState();
+    renderCards(); renderWeek();
+    if(isMaster(id)) celebrateSubject(id);
+  }
+}
+
+/* =========================================================
+   RENDER — HERO / STATUS / SEMANA / CARDS
+   ========================================================= */
+var elWeek=document.getElementById("week");
+var elCards=document.getElementById("cards");
+var elHome=document.getElementById("home");
+var elSubjView=document.getElementById("subjectView");
+
+function shortName(n){ return n.replace("L. Portuguesa","Português"); }
+
+function renderStatus(){
+  var r=rankFor(state.xp), nx=nextRank(state.xp);
+  document.getElementById("lvlEmb").textContent=r.em;
+  document.getElementById("lvlRank").textContent=r.nome;
+  var fill=document.getElementById("lvlFill");
+  if(nx){
+    var span=nx.min-r.min, into=state.xp-r.min;
+    fill.style.width=Math.min(100,Math.round(into/span*100))+"%";
+    document.getElementById("lvlSub").textContent=state.xp+" XP · faltam "+(nx.min-state.xp)+" p/ "+nx.nome;
+  }else{
+    fill.style.width="100%";
+    document.getElementById("lvlSub").textContent=state.xp+" XP · patente máxima!";
+  }
+  document.getElementById("streakNum").textContent=state.streak;
+}
+function pulseFlame(){
+  var f=document.getElementById("flame"); f.classList.add("pulse");
+  setTimeout(function(){ f.classList.remove("pulse"); },220);
+}
+
+function renderWeek(){
+  var html="";
+  SUBJECTS.forEach(function(s){
+    var p=subjProgress(s.id), m=isMaster(s.id)?" master":"";
+    html+='<button class="day'+m+'" data-id="'+s.id+'">'
+      +'<span class="medal">🥇</span>'
+      +'<div class="dow">'+s.dow+'</div><div class="dt">'+s.dt+'</div>'
+      +'<div class="em">'+s.em+'</div><div class="nm">'+shortName(s.nome)+'</div>'
+      +'<div class="mini"><i style="width:'+p+'%"></i></div></button>';
+  });
+  elWeek.innerHTML=html;
+  Array.prototype.forEach.call(elWeek.querySelectorAll(".day"),function(b){
+    b.addEventListener("click",function(){ openSubject(b.getAttribute("data-id")); });
+  });
+}
+
+function renderCards(){
+  var html="";
+  SUBJECTS.forEach(function(s){
+    var p=subjProgress(s.id), m=isMaster(s.id)?" master":"";
+    html+='<div class="card'+m+'" data-id="'+s.id+'" style="--acc:'+s.acc+'">'
+      +'<div class="stripe"></div>'
+      +'<div class="top"><span class="badge">'+s.dow+' · '+s.dt+'</span><span class="em">'+s.em+'</span></div>'
+      +'<span class="medal">🥇</span>'
+      +'<h3>'+shortName(s.nome)+'</h3>'
+      +'<p class="desc">'+s.desc+'</p>'
+      +'<div class="ring-row"><div class="ring" style="--p:'+p+'; --acc:'+s.acc+'"><span>'+p+'%</span></div>'
+      +'<span class="go">'+(isMaster(s.id)?"Revisar de novo →":"Revisar →")+'</span></div></div>';
+  });
+  elCards.innerHTML=html;
+  Array.prototype.forEach.call(elCards.querySelectorAll(".card"),function(c){
+    c.addEventListener("click",function(){ openSubject(c.getAttribute("data-id")); });
+  });
+}
+
+/* =========================================================
+   VISTA DA MATÉRIA
+   ========================================================= */
+function openSubject(id){
+  var s=SUBJECTS.filter(function(x){return x.id===id;})[0]; if(!s) return;
+  elHome.style.display="none";
+  elSubjView.innerHTML=buildSubject(s);
+  wireSubject(s);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeSubject(){
+  elSubjView.innerHTML=""; elHome.style.display="block";
+  renderCards(); renderWeek();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function withKeys(str){ return str.replace(/<k>/g,'<span class="key">').replace(/<\/k>/g,'</span>'); }
+function tick(id,part){ return state.done[id][part]?'<span class="tick">✓</span>':''; }
+
+function buildSubject(s){
+  var h='<div class="subject active" style="--accV:'+s.acc+'">';
+  h+='<div class="backbar"><button class="back" id="btnBack">← Todas as matérias</button></div>';
+  h+='<div class="subj-head"><span class="em">'+s.em+'</span><div><h2>'+s.nome+'</h2><div class="u">Prova: '+s.dow+' · '+s.dt+'</div></div></div>';
+
+  h+='<div class="medal-banner" id="medalBanner"><div class="big">🥇</div><div class="t">Medalha conquistada!</div><div class="s">Você completou as 4 atividades desta matéria.</div></div>';
+
+  h+='<div class="tabs">'
+    +'<button class="tab on" data-p="resumo">Resumo'+tick(s.id,"resumo")+'</button>'
+    +'<button class="tab" data-p="quiz">Quiz'+tick(s.id,"quiz")+'</button>'
+    +'<button class="tab" data-p="match">Ligar'+tick(s.id,"match")+'</button>'
+    +'<button class="tab" data-p="ex">Exercícios'+tick(s.id,"ex")+'</button></div>';
+
+  /* RESUMO */
+  h+='<div class="pane on" data-pane="resumo">';
+  s.resumo.forEach(function(r){
+    h+='<div class="note"><h4>'+r.t+'</h4>';
+    r.h.forEach(function(p){ h+='<p>'+withKeys(p)+'</p>'; });
+    h+='</div>';
+  });
+  h+='<div class="done-flag show" style="border-style:solid">Terminou de ler? <button class="reveal" id="resumoDone" style="margin-left:8px">Marcar resumo como revisado</button></div>';
+  h+='</div>';
+
+  /* QUIZ */
+  h+='<div class="pane" data-pane="quiz">';
+  h+='<div class="scorebar">🎯 <span id="quizScore">Acertos: 0 de '+s.quiz.length+'</span></div>';
+  s.quiz.forEach(function(q,i){
+    h+='<div class="q" data-qi="'+i+'"><div class="qn">Questão '+(i+1)+'</div><div class="qt">'+q.q+'</div><div class="opts">';
+    q.o.forEach(function(op,j){ h+='<button class="opt" data-j="'+j+'"><span class="l">'+String.fromCharCode(65+j)+'</span><span>'+op+'</span></button>'; });
+    h+='</div><div class="explain"><b>Por quê:</b> '+q.e+'</div></div>';
+  });
+  h+='<div class="done-flag" data-flag="quiz">Quiz concluído! 🎯</div></div>';
+
+  /* MATCH */
+  h+='<div class="pane" data-pane="match">';
+  h+='<p class="match-help">Toque num <b>termo</b> à esquerda e depois na <b>definição</b> certa à direita. Cada acerto vale XP; erro zera sua sequência 🔥.</p>';
+  h+='<div class="match"><div class="col terms"><h4>Termos</h4><div data-terms></div></div><div class="col defs"><h4>Definições</h4><div data-defs></div></div></div>';
+  h+='<div class="done-flag" data-flag="match">Tudo ligado corretamente! 🔗</div></div>';
+
+  /* EX */
+  h+='<div class="pane" data-pane="ex">';
+  s.ex.forEach(function(x,i){
+    var saved=(state.answers[s.id]&&state.answers[s.id][i])?state.answers[s.id][i]:"";
+    h+='<div class="ex"><div class="en">Exercício '+(i+1)+'</div><div class="et">'+x.q+'</div>';
+    h+='<div class="ans-label">Sua resposta<span class="ans-saved" data-saved="'+i+'">salvo ✓</span></div>';
+    h+='<textarea class="ans-field" data-ans="'+i+'" placeholder="Escreva aqui sua resposta antes de conferir...">'+escapeHtml(saved)+'</textarea>';
+    h+='<div class="ex-actions"><button class="reveal" data-rev="'+i+'">Conferir resolução</button></div>';
+    h+='<div class="sol" data-sol="'+i+'">';
+    x.s.forEach(function(st){ h+='<p class="step">'+st+'</p>'; });
+    h+='<div class="ans">✓ Resposta: '+x.ans+'</div></div>';
+    h+='<div class="selfcheck" data-sc="'+i+'"><span class="lbl">Como você foi?</span>'
+      +'<button class="sc-btn good" data-scv="good">Acertei 😄</button>'
+      +'<button class="sc-btn soso" data-scv="soso">Vou revisar 📌</button></div>';
+    h+='</div>';
+  });
+  h+='<div class="done-flag" data-flag="ex">Exercícios revisados! ✏️</div></div>';
+
+  h+='</div>';
+  return h;
+}
+function escapeHtml(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* =========================================================
+   INTERAÇÕES
+   ========================================================= */
+function wireSubject(s){
+  var root=elSubjView;
+  root.querySelector("#btnBack").addEventListener("click",closeSubject);
+  if(isMaster(s.id)) root.querySelector("#medalBanner").classList.add("show");
+
+  var tabs=root.querySelectorAll(".tab"), panes=root.querySelectorAll(".pane");
+  Array.prototype.forEach.call(tabs,function(t){
+    t.addEventListener("click",function(){
+      Array.prototype.forEach.call(tabs,function(x){x.classList.remove("on");});
+      Array.prototype.forEach.call(panes,function(x){x.classList.remove("on");});
+      t.classList.add("on");
+      root.querySelector('[data-pane="'+t.getAttribute("data-p")+'"]').classList.add("on");
+    });
+  });
+
+  var rd=root.querySelector("#resumoDone");
+  if(state.done[s.id].resumo){ rd.textContent="Revisado ✓"; rd.disabled=true; }
+  rd.addEventListener("click",function(){
+    if(!state.done[s.id].resumo){ markDone(s.id,"resumo"); addXP(40,"+40 XP · resumo revisado",true); }
+    this.textContent="Revisado ✓"; this.disabled=true; refreshTicks(s,root);
+  });
+
+  wireQuiz(s,root);
+  wireMatch(s,root);
+  wireEx(s,root);
+}
+function refreshTicks(s,root){
+  var map={resumo:0,quiz:1,match:2,ex:3}, tabs=root.querySelectorAll(".tab");
+  ["resumo","quiz","match","ex"].forEach(function(p,i){
+    var t=tabs[i]; var has=t.querySelector(".tick");
+    if(state.done[s.id][p] && !has){ t.insertAdjacentHTML("beforeend",'<span class="tick">✓</span>'); }
+  });
+  if(isMaster(s.id)) root.querySelector("#medalBanner").classList.add("show");
+}
+
+function wireQuiz(s,root){
+  var answered={}, hits=0;
+  var scoreEl=root.querySelector("#quizScore");
+  var qs=root.querySelectorAll('[data-pane="quiz"] .q');
+  Array.prototype.forEach.call(qs,function(qEl){
+    var qi=parseInt(qEl.getAttribute("data-qi"),10), correct=s.quiz[qi].a, opts=qEl.querySelectorAll(".opt");
+    Array.prototype.forEach.call(opts,function(op){
+      op.addEventListener("click",function(){
+        if(answered[qi]) return; answered[qi]=true;
+        var j=parseInt(op.getAttribute("data-j"),10);
+        Array.prototype.forEach.call(opts,function(o){o.disabled=true;});
+        if(j===correct){ op.classList.add("correct"); hits++; scoreEl.textContent="Acertos: "+hits+" de "+s.quiz.length; addXP(10,"Certo! +10 XP",true); bumpStreak(); }
+        else{ op.classList.add("wrong"); opts[correct].classList.add("correct"); breakStreak(); }
+        qEl.querySelector(".explain").classList.add("show");
+        if(Object.keys(answered).length===s.quiz.length){
+          if(!state.done[s.id].quiz){ markDone(s.id,"quiz"); addXP(20,"Quiz completo! +20 XP",true); refreshTicks(s,root); }
+          root.querySelector('[data-flag="quiz"]').classList.add("show");
+          if(hits===s.quiz.length){ addXP(15,"Gabaritou o quiz! +15 XP",true); burstConfetti(50); }
+        }
+      });
+    });
+  });
+}
+
+function wireMatch(s,root){
+  var termsBox=root.querySelector("[data-terms]"), defsBox=root.querySelector("[data-defs]");
+  var pairs=s.match, defsShuffled=shuffle(pairs.map(function(p,i){return {i:i,d:p.d};}));
+  var tHtml=""; pairs.forEach(function(p,i){ tHtml+='<button class="chip" data-term="'+i+'">'+p.t+'</button>'; });
+  var dHtml=""; defsShuffled.forEach(function(o){ dHtml+='<button class="chip" data-def="'+o.i+'">'+o.d+'</button>'; });
+  termsBox.innerHTML=tHtml; defsBox.innerHTML=dHtml;
+  var selTerm=null, solved=0;
+  function clearSel(){ if(selTerm){ selTerm.classList.remove("sel"); selTerm=null; } }
+  Array.prototype.forEach.call(termsBox.querySelectorAll(".chip"),function(b){
+    b.addEventListener("click",function(){ if(b.classList.contains("done"))return; clearSel(); selTerm=b; b.classList.add("sel"); });
+  });
+  Array.prototype.forEach.call(defsBox.querySelectorAll(".chip"),function(b){
+    b.addEventListener("click",function(){
+      if(b.classList.contains("done"))return;
+      if(!selTerm){ toast("Escolha primeiro um termo à esquerda"); return; }
+      if(selTerm.getAttribute("data-term")===b.getAttribute("data-def")){
+        selTerm.classList.remove("sel"); selTerm.classList.add("done"); b.classList.add("done"); selTerm=null; solved++;
+        addXP(8,"Ligação certa! +8 XP",true); bumpStreak();
+        if(solved===pairs.length){
+          if(!state.done[s.id].match){ markDone(s.id,"match"); addXP(16,"Todas ligadas! +16 XP",true); refreshTicks(s,root); }
+          root.querySelector('[data-flag="match"]').classList.add("show"); burstConfetti(40);
+        }
+      }else{ b.classList.add("miss"); setTimeout(function(){b.classList.remove("miss");},350); breakStreak(); clearSel(); }
+    });
+  });
+}
+
+function wireEx(s,root){
+  var revealed={};
+  // answer autosave
+  Array.prototype.forEach.call(root.querySelectorAll("[data-ans]"),function(ta){
+    var i=ta.getAttribute("data-ans");
+    ta.addEventListener("input",function(){
+      if(!state.answers[s.id]) state.answers[s.id]={};
+      state.answers[s.id][i]=ta.value; saveState();
+      var tag=root.querySelector('[data-saved="'+i+'"]'); tag.classList.add("show");
+      clearTimeout(ta._t); ta._t=setTimeout(function(){ tag.classList.remove("show"); },1200);
+    });
+  });
+  // reveal + selfcheck
+  Array.prototype.forEach.call(root.querySelectorAll("[data-rev]"),function(b){
+    b.addEventListener("click",function(){
+      var i=b.getAttribute("data-rev");
+      var sol=root.querySelector('[data-sol="'+i+'"]');
+      var open=sol.classList.toggle("show");
+      b.textContent=open?"Ocultar resolução":"Conferir resolução";
+      if(open){ revealed[i]=true; root.querySelector('[data-sc="'+i+'"]').classList.add("show"); }
+      if(Object.keys(revealed).length===s.ex.length && !state.done[s.id].ex){
+        markDone(s.id,"ex"); addXP(40,"+40 XP · exercícios concluídos",true); refreshTicks(s,root);
+        root.querySelector('[data-flag="ex"]').classList.add("show");
+      }
+    });
+  });
+  Array.prototype.forEach.call(root.querySelectorAll("[data-sc]"),function(box){
+    var i=box.getAttribute("data-sc");
+    Array.prototype.forEach.call(box.querySelectorAll(".sc-btn"),function(btn){
+      btn.addEventListener("click",function(){
+        if(!state.selfcheck[s.id]) state.selfcheck[s.id]={};
+        if(state.selfcheck[s.id][i]) return;
+        state.selfcheck[s.id][i]=btn.getAttribute("data-scv"); saveState();
+        Array.prototype.forEach.call(box.querySelectorAll(".sc-btn"),function(o){o.classList.add("picked");});
+        btn.classList.remove("picked");
+        if(btn.getAttribute("data-scv")==="good"){ addXP(5,"+5 XP pela honestidade 💪",true); }
+        else{ toast("Anotado! Volte nesse depois 📌"); }
+      });
+    });
+  });
+}
+
+/* =========================================================
+   CELEBRAÇÃO
+   ========================================================= */
+function celebrateSubject(id){
+  var s=SUBJECTS.filter(function(x){return x.id===id;})[0];
+  burstConfetti(120);
+  toast("🥇 Medalha de "+shortName(s.nome)+" conquistada!", true);
+  var banner=document.getElementById("medalBanner");
+  if(banner) banner.classList.add("show");
+}
+var CONF_COLORS=["#cdab5a","#c1533f","#2f6b5e","#6b4f9e","#2b5a8c","#f2dd97"];
+function burstConfetti(n){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for(var i=0;i<n;i++){ makeConfetto(); }
+}
+function makeConfetto(){
+  var d=document.createElement("div"); d.className="confetti";
+  var left=Math.random()*100;
+  d.style.left=left+"vw";
+  d.style.background=CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)];
+  d.style.transform="rotate("+(Math.random()*360)+"deg)";
+  document.body.appendChild(d);
+  var fall=900+Math.random()*900;
+  var drift=(Math.random()*160-80);
+  var rot=Math.random()*720-360;
+  var anim=d.animate(
+    [{transform:"translate(0,0) rotate(0deg)", opacity:1},
+     {transform:"translate("+drift+"px,"+(window.innerHeight+40)+"px) rotate("+rot+"deg)", opacity:.9}],
+    {duration:fall, easing:"cubic-bezier(.2,.6,.5,1)"}
+  );
+  anim.onfinish=function(){ d.remove(); };
+}
+
+/* =========================================================
+   UTILS
+   ========================================================= */
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+var toastTimer=null;
+function toast(msg,xp){
+  var el=document.getElementById("toast");
+  el.textContent=msg; el.className="toast show"+(xp?" xp":"");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ el.classList.remove("show"); },1700);
+}
+
+/* =========================================================
+   RESET (LIMPAR DADOS)
+   ========================================================= */
+var modalBg=document.getElementById("modalBg");
+document.getElementById("btnReset").addEventListener("click",function(){ modalBg.classList.add("show"); });
+document.getElementById("mCancel").addEventListener("click",function(){ modalBg.classList.remove("show"); });
+modalBg.addEventListener("click",function(e){ if(e.target===modalBg) modalBg.classList.remove("show"); });
+document.getElementById("mConfirm").addEventListener("click",function(){
+  wipeState(); modalBg.classList.remove("show");
+  closeSubject(); renderStatus(); renderWeek(); renderCards();
+  toast("Tudo limpo! Bons estudos 🌱");
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+loadState();
+renderStatus();
+renderWeek();
+renderCards();
+</script>
+</body>
+</html>
